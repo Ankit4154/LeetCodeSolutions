@@ -46,3 +46,28 @@ class Solution {
     }
 }
 
+
+// because no. of nodes are not given
+// it will be difficult to init a graph as a list.
+// a better approach will be to init graph as a map
+// naive
+class Solution {
+    public int findCenter(int[][] edges) {
+        var graph = new ArrayList<ArrayList<Integer>>();
+		var map = new HashMap<Integer, List<Integer>>();
+		for(int i=0;i<edges.length;i++){
+			int u = edges[i][0];
+			int v = edges[i][1];
+			map.computeIfAbsent(u, k-> new ArrayList<>()).add(v);
+            map.computeIfAbsent(v, k-> new ArrayList<>()).add(u);
+		}
+        int n = map.size();
+		int out = map.entrySet().stream()
+        .filter(e -> e.getValue() != null && e.getValue().size() == n-1)
+        .mapToInt(Map.Entry::getKey)
+        .findFirst()
+        .orElse(-1);
+
+		return out;
+    }
+}
